@@ -81,6 +81,7 @@ Priority order:
 
 This repository exposes the dashboard workflow as composable skills:
 
+- `$dynacat-dashboard-architect` as the primary `npx skills` entrypoint and workflow router.
 - `$dynacat-dashboard-discovery` for new setups, existing dashboard review, platform selection, and requirements discovery.
 - `$dynacat-dashboard-planning` for approval-ready architecture documents with diagrams and implementation gates.
 - `$dynacat-dashboard-implementation` for approved implementation, validation, smoke testing, and final optimization review.
