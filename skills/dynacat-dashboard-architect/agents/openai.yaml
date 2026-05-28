@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dynacat Dashboard Architect"
+  short_description: "Route Glance/Dynacat dashboard work"
+  default_prompt: "Use $dynacat-dashboard-architect to discover, plan, approve, implement, and review a Glance or Dynacat dashboard workflow."

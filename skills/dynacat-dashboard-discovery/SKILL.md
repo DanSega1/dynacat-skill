@@ -11,7 +11,7 @@ Run the human-in-the-loop discovery phase for a Glance or Dynacat dashboard. Cla
 
 ## Source References
 
-Use official and project references as source-of-truth. Load the shared `references/source-of-truth.md` from this package when exact URLs or scope are needed. In an installed Codex layout, use `${CODEX_HOME:-$HOME/.codex}/dynacat-dashboard/references/source-of-truth.md`. Prefer documented Glance and Dynacat patterns over invented configuration structures.
+Use official and project references as source-of-truth. In a repo checkout, load the shared `references/source-of-truth.md` when exact URLs or scope are needed. If this skill was installed standalone with `npx skills`, use the official Glance, community-widgets, and Dynacat repositories/docs named in the user prompt or `AGENTS.md`. Prefer documented Glance and Dynacat patterns over invented configuration structures.
 
 ## Workflow
 
