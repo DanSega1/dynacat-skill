@@ -1,0 +1,5 @@
+# Windsurf Instructions
+
+Use `AGENTS.md` as the shared repository instruction source.
+
+For Glance or Dynacat dashboard work, use `custom-agents/dynacat-dashboard-architect.md` and the relevant skill under `skills/`.

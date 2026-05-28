@@ -79,6 +79,16 @@ Priority order:
 
 ## Dynacat and Glance Architecture Prompt
 
+This repository exposes the dashboard workflow as composable skills:
+
+- `$dynacat-dashboard-discovery` for new setups, existing dashboard review, platform selection, and requirements discovery.
+- `$dynacat-dashboard-planning` for approval-ready architecture documents with diagrams and implementation gates.
+- `$dynacat-dashboard-implementation` for approved implementation, validation, smoke testing, and final optimization review.
+
+The custom-agent router prompt in `custom-agents/dynacat-dashboard-architect.md` should choose among these skills based on user intent.
+Shared source-of-truth links live in `references/source-of-truth.md`; do not duplicate that file inside individual skills.
+Tool-specific files such as `CLAUDE.md`, `.cursor/rules/dynacat-dashboard.mdc`, `.windsurf/rules/dynacat-dashboard.md`, `.github/copilot-instructions.md`, and `OPENCODE.md` are thin adapters back to these shared instructions.
+
 Primary targets:
 
 - https://github.com/glanceapp/glance

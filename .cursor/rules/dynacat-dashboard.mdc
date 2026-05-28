@@ -1,0 +1,14 @@
+---
+description: Glance and Dynacat dashboard architecture workflow
+alwaysApply: false
+---
+
+Use `AGENTS.md` as the shared repository instruction source.
+
+For Glance or Dynacat dashboard work, use `custom-agents/dynacat-dashboard-architect.md` to choose the appropriate skill:
+
+- `skills/dynacat-dashboard-discovery/SKILL.md`
+- `skills/dynacat-dashboard-planning/SKILL.md`
+- `skills/dynacat-dashboard-implementation/SKILL.md`
+
+Respect the human approval gate before implementation.
