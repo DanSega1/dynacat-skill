@@ -1,0 +1,35 @@
+{
+  "name": "dynacat-dashboard-skills",
+  "version": "0.1.0",
+  "description": "Codex skills and custom-agent router prompt for Glance and Dynacat dashboard architecture.",
+  "scripts": {
+    "test": "node tests/agents-prompt.test.js",
+    "pack:dry-run": "npm pack --dry-run"
+  },
+  "bin": {
+    "dynacat-dashboard-skills": "bin/dynacat-dashboard-skills.js"
+  },
+  "files": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "OPENCODE.md",
+    ".cursor",
+    ".github",
+    ".windsurf",
+    ".windsurfrules",
+    "skills",
+    "references",
+    "custom-agents",
+    "bin"
+  ],
+  "keywords": [
+    "codex",
+    "skills",
+    "dynacat",
+    "glance",
+    "homelab",
+    "dashboard"
+  ],
+  "license": "MIT",
+  "type": "commonjs"
+}
