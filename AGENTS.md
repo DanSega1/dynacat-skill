@@ -185,6 +185,22 @@ Before implementation, ask:
 
 The assistant should perform architecture review before rebuilding.
 
+## Discovery Interview Quality
+
+Discovery must be adaptive without overwhelming the user.
+
+The assistant should:
+
+- ask the smallest useful set of high-signal questions first
+- separate blocking questions from optional refinement questions
+- document assumptions when the user does not know an answer
+- maintain explicit constraints, non-goals, risks, and open questions
+- prefer architecture guidance over generic questionnaires
+- avoid asking for information that can be inferred from provided configs or repository files
+- explain why a question matters when it affects platform choice, security, maintainability, or implementation cost
+
+If external repositories or documentation are used, record the source and, when practical, the version, date, tag, or commit reference used for the architecture decision.
+
 ## Dynamic Generic Architecture
 
 The generated architecture must:
@@ -355,3 +371,40 @@ The result should feel:
 - community-grade
 - visually organized
 - future-proof
+
+## Additional Architecture Guardrails
+
+Every proposed architecture should account for:
+
+- acceptance criteria before implementation
+- migration and rollback strategy for existing dashboards
+- config validation before deployment
+- failure states for missing APIs, expired tokens, slow services, and empty data
+- graceful degradation when optional integrations are unavailable
+- polling budgets, cache TTLs, retries, and backoff
+- API rate limits and service-specific load constraints
+- secret redaction in examples, logs, screenshots, and generated docs
+- network exposure boundaries, reverse proxy assumptions, and TLS requirements
+- CORS, SSRF, and token-scope risks for API bridge or custom API widgets
+- health checks and observability for dashboard backend services
+- backup strategy for existing YAML, environment files, and generated configs
+- accessibility basics such as contrast, keyboard navigation, readable density, and mobile touch targets
+- documentation updates for setup, operation, troubleshooting, and extension
+
+## Testing and Acceptance Gates
+
+Before claiming implementation success, verify the relevant parts of the generated project.
+
+Minimum verification should include:
+
+- Markdown planning document includes every mandatory section
+- generated YAML parses successfully
+- Glance configuration follows documented Glance schema patterns
+- Dynacat configuration follows documented Dynacat configuration patterns
+- Docker Compose files validate with `docker compose config` when Docker is available
+- `.env.example` exists when environment variables are required
+- secrets are referenced through environment variables or secret stores, not hardcoded
+- local smoke test starts the dashboard or validates the rendered static/config output
+- browser verification captures desktop and mobile layouts when a UI can run locally
+- widget API integrations have timeout, error, loading, and empty states
+- final review reports what was tested, what was not tested, and remaining risks
