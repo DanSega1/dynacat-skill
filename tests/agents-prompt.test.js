@@ -1,13 +1,12 @@
 const assert = require("assert");
 const crypto = require("crypto");
 const fs = require("fs");
-const os = require("os");
 const path = require("path");
-const { spawnSync } = require("child_process");
 
 const ROOT = path.resolve(__dirname, "..");
 const PROMPT = fs.readFileSync(path.join(ROOT, "AGENTS.md"), "utf8");
 const SKILL_NAMES = [
+  "dynacat-dashboard-architect",
   "dynacat-dashboard-discovery",
   "dynacat-dashboard-planning",
   "dynacat-dashboard-implementation",
@@ -223,6 +222,12 @@ test("custom agent routes to skills", () => {
 
 test("skills follow best-practice patterns", () => {
   const requiredBySkill = {
+    "dynacat-dashboard-architect": [
+      "Progress:",
+      "## Defaults",
+      "## Gotchas",
+      "## Router",
+    ],
     "dynacat-dashboard-discovery": [
       "Progress:",
       "## Defaults",
@@ -251,50 +256,17 @@ test("skills follow best-practice patterns", () => {
   }
 });
 
-test("npx installer artifacts exist", () => {
+test("package is compatible with npx skills installation", () => {
   const packageText = read("package.json");
-  const installerText = read("bin/dynacat-dashboard-skills.js");
+  const readme = read("README.md");
+  const packageJson = JSON.parse(packageText);
 
-  assert(packageText.includes("dynacat-dashboard-skills"));
-  assert(packageText.includes('"bin"'));
-  assert(installerText.includes("npx dynacat-dashboard-skills install"));
-  assert(installerText.includes("Custom-agent registration is host-app specific"));
-});
-
-test("installer copies skills, shared references, and agent template", () => {
-  const codexHome = fs.mkdtempSync(path.join(os.tmpdir(), "dynacat-skill-test-"));
-  try {
-    const result = spawnSync(
-      process.execPath,
-      ["bin/dynacat-dashboard-skills.js", "install"],
-      {
-        cwd: ROOT,
-        env: { ...process.env, CODEX_HOME: codexHome },
-        encoding: "utf8",
-      },
-    );
-
-    assert.strictEqual(result.status, 0, result.stderr || result.stdout);
-    assert(result.stdout.includes("Installed Dynacat dashboard skills"));
-
-    for (const skillName of SKILL_NAMES) {
-      assert(
-        fs.existsSync(path.join(codexHome, "skills", skillName, "SKILL.md")),
-        `installer missed ${skillName}`,
-      );
-    }
-
-    assert(
-      fs.existsSync(path.join(codexHome, "dynacat-dashboard", "references", "source-of-truth.md")),
-      "installer missed shared references",
-    );
-    assert(
-      fs.existsSync(path.join(codexHome, "custom-agents", "dynacat-dashboard-architect.md")),
-      "installer missed custom-agent router",
-    );
-  } finally {
-    fs.rmSync(codexHome, { recursive: true, force: true });
-  }
+  assert.strictEqual(packageJson.bin, undefined, "use npx skills, not a custom npm bin");
+  assert(!exists("bin/dynacat-dashboard-skills.js"), "custom installer should not exist");
+  assert(readme.includes("npx skills add DanSega1/dynacat-skill --skill dynacat-dashboard-architect"));
+  assert(readme.includes("npx skills add DanSega1/dynacat-skill --all"));
+  assert(readme.includes("npx skills add DanSega1/dynacat-skill --list"));
+  assert(readme.includes("npx skills add DanSega1/dynacat-skill --all --agent cursor claude-code codex"));
 });
 
 test("agent-agnostic adapters exist", () => {
@@ -316,7 +288,7 @@ test("agent-agnostic adapters exist", () => {
 test("README documents install, usage, and support", () => {
   const readme = read("README.md");
   const requiredPhrases = [
-    "npx dynacat-dashboard-skills install",
+    "npx skills add DanSega1/dynacat-skill",
     "Usage Examples",
     "Agent and Orchestrator Support",
     "Squad / `.squad`",
