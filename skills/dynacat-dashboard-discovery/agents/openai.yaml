@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dynacat Dashboard Discovery"
+  short_description: "Discover dashboard requirements and platform fit"
+  default_prompt: "Use $dynacat-dashboard-discovery to interview, classify, and recommend Glance or Dynacat before dashboard planning."

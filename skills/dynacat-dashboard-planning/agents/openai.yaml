@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dynacat Dashboard Planning"
+  short_description: "Create approval-ready dashboard architecture plans"
+  default_prompt: "Use $dynacat-dashboard-planning to produce a complete Glance or Dynacat planning document with diagrams before implementation."

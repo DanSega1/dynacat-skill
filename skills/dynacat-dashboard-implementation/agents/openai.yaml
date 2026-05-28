@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dynacat Dashboard Implementation"
+  short_description: "Implement approved Glance or Dynacat dashboard plans"
+  default_prompt: "Use $dynacat-dashboard-implementation after architecture approval to generate, validate, and smoke-test Glance or Dynacat dashboard projects."
