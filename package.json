@@ -1,13 +1,9 @@
 {
   "name": "dynacat-dashboard-skills",
   "version": "0.1.0",
-  "description": "Codex skills and custom-agent router prompt for Glance and Dynacat dashboard architecture.",
+  "description": "Agent skills and router prompts for Glance and Dynacat dashboard architecture.",
   "scripts": {
-    "test": "node tests/agents-prompt.test.js",
-    "pack:dry-run": "npm pack --dry-run"
-  },
-  "bin": {
-    "dynacat-dashboard-skills": "bin/dynacat-dashboard-skills.js"
+    "test": "node tests/agents-prompt.test.js"
   },
   "files": [
     "AGENTS.md",
@@ -19,8 +15,7 @@
     ".windsurfrules",
     "skills",
     "references",
-    "custom-agents",
-    "bin"
+    "custom-agents"
   ],
   "keywords": [
     "codex",
